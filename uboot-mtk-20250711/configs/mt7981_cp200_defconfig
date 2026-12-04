@@ -53,7 +53,7 @@ CONFIG_CMD_MTDPARTS=y
 CONFIG_CMD_GL_BTN=y
 CONFIG_CMD_BOOTMENU=y
 CONFIG_MTDIDS_DEFAULT="nmbm0=nmbm0"
-CONFIG_MTDPARTS_DEFAULT="nmbm0:1024k(bl2),512k(u-boot-env),2048k(Factory),2048k(fip),-(ubi)"
+CONFIG_MTDPARTS_DEFAULT="nmbm0:1024k(bl2),512k(u-boot-env),2048k(Factory),2048k(fip),43008k(ubi),43008k(ubi_bak),6144k(rawdata),6144k(config),6144k(config_bak),6144k(rundata),6144k(overlay)"
 CONFIG_ENV_OVERWRITE=y
 CONFIG_ENV_IS_IN_MTD=y
 CONFIG_ENV_MTD_NAME="u-boot-env"
