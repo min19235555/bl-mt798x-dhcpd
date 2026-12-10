@@ -11,6 +11,7 @@ name: GPT Build
 
 on:
   repository_dispatch:
+    types: [gpt-build]
   workflow_dispatch:
     inputs:
       REPO_URL:
