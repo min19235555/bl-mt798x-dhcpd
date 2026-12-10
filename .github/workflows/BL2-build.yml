@@ -11,6 +11,7 @@ name: BL2 Build
 
 on:
   repository_dispatch:
+    types: [bl2-build]
   workflow_dispatch:
     inputs:
       REPO_URL:
