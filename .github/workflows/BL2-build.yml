@@ -44,14 +44,14 @@ on:
         type: boolean
 
 env:
-  REPO_URL: ${{ github.event.inputs.REPO_URL }}
-  REPO_BRANCH: ${{ github.event.inputs.REPO_BRANCH }}
+  REPO_URL: ${{ github.event.inputs.REPO_URL || github.event.client_payload.REPO_URL }}
+  REPO_BRANCH: ${{ github.event.inputs.REPO_BRANCH || github.event.client_payload.REPO_BRANCH }}
   TZ: Asia/Shanghai
   UPLOAD_ARTIFACT: true
   UPLOAD_RELEASE: true
   # Build configuration from inputs
-  CONFIG_ATF_VERSION: ${{ github.event.inputs.ATF_VERSION || '2025' }}
-  CONFIG_ATF_OC: ${{ github.event.inputs.ATF_OC || 'false' }}
+  CONFIG_ATF_VERSION: ${{ github.event.inputs.ATF_VERSION || github.event.client_payload.ATF_VERSION || '2025' }}
+  CONFIG_ATF_OC: ${{ github.event.inputs.ATF_OC || github.event.client_payload.ATF_OC || 'false' }}
 
 jobs:
   build-atf:
@@ -77,7 +77,7 @@ jobs:
               ;;
           esac
 
-          if [ "${{ github.event.inputs.pub_release }}" = "false" ]; then
+          if [ "${{ github.event.inputs.pub_release || github.event.client_payload.pub_release }}" = "false" ]; then
             echo "UPLOAD_RELEASE=false" >> $GITHUB_ENV
           fi
 

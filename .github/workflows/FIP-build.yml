@@ -105,23 +105,23 @@ on:
 #    - cron: 0 16 * * *
 
 env:
-  UPLOAD_TAG_NAME: ${{ github.event.inputs.MODEL }}
-  REPO_URL: ${{ github.event.inputs.REPO_URL }}
-  REPO_BRANCH_INPUT: ${{ github.event.inputs.REPO_BRANCH }}
+  UPLOAD_TAG_NAME: ${{ github.event.inputs.MODEL || github.event.client_payload.MODEL }}
+  REPO_URL: ${{ github.event.inputs.REPO_URL || github.event.client_payload.REPO_URL }}
+  REPO_BRANCH_INPUT: ${{ github.event.inputs.REPO_BRANCH || github.event.client_payload.REPO_BRANCH }}
   FIP_VERSION_INPUT: ${{ github.event.inputs.FIP_VERSION || github.event.client_payload.FIP_VERSION || '2025' }}
   SSH_ACTIONS: false
   UPLOAD_FIRMWARE: true
   UPLOAD_RELEASE: true
   TZ: Asia/Shanghai
   # Build configuration from inputs
-  CONFIG_MODEL: ${{ github.event.inputs.MODEL }}
-  CONFIG_VARIANT: ${{ github.event.inputs.VARIANT || 'default' }}
-  CONFIG_FSTHEME: ${{ github.event.inputs.FSTHEME || 'bootstrap' }}
-  CONFIG_EXTRA_OPTION: ${{ github.event.inputs.EXTRA_OPTION || 'multi_layout' }}
-  CONFIG_COPY_BL2: ${{ github.event.inputs.COPY_BL2 || 'true' }}
-  CONFIG_SIMG: ${{ github.event.inputs.SIMG || 'false' }}
-  CONFIG_COMPRESS_FIP: ${{ github.event.inputs.COMPRESS_FIP || 'false' }}
-  CONFIG_BUILD_LOG: ${{ github.event.inputs.BUILD_LOG || 'true' }}
+  CONFIG_MODEL: ${{ github.event.inputs.MODEL || github.event.client_payload.MODEL }}
+  CONFIG_VARIANT: ${{ github.event.inputs.VARIANT || github.event.client_payload.VARIANT || 'default' }}
+  CONFIG_FSTHEME: ${{ github.event.inputs.FSTHEME || github.event.client_payload.FSTHEME || 'bootstrap' }}
+  CONFIG_EXTRA_OPTION: ${{ github.event.inputs.EXTRA_OPTION || github.event.client_payload.EXTRA_OPTION || 'multi_layout' }}
+  CONFIG_COPY_BL2: ${{ github.event.inputs.COPY_BL2 || github.event.client_payload.COPY_BL2 || 'true' }}
+  CONFIG_SIMG: ${{ github.event.inputs.SIMG || github.event.client_payload.SIMG || 'false' }}
+  CONFIG_COMPRESS_FIP: ${{ github.event.inputs.COMPRESS_FIP || github.event.client_payload.COMPRESS_FIP || 'false' }}
+  CONFIG_BUILD_LOG: ${{ github.event.inputs.BUILD_LOG || github.event.client_payload.BUILD_LOG || 'true' }}
 
 jobs:
   build:
@@ -225,7 +225,7 @@ jobs:
           fi
         fi
 
-        if [ "${{ github.event.inputs.pub_release }}" = "false" ]; then
+        if [ "${{ github.event.inputs.pub_release || github.event.client_payload.pub_release }}" = "false" ]; then
           echo "UPLOAD_RELEASE=false" >> $GITHUB_ENV
         fi
 
